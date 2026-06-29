@@ -1,0 +1,797 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Jun 20, 2026 at 08:07 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.0.30
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `public_health_clinic_record_system`
+--
+CREATE DATABASE IF NOT EXISTS `public_health_clinic_record_system` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `public_health_clinic_record_system`;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `apointment`
+--
+
+CREATE TABLE `apointment` (
+  `Appointment` int(11) NOT NULL,
+  `Patient_ID` int(11) DEFAULT NULL,
+  `Appointment_Date` date NOT NULL,
+  `Appointment_Time` time NOT NULL,
+  `Status` varchar(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `apointment`
+--
+
+INSERT INTO `apointment` (`Appointment`, `Patient_ID`, `Appointment_Date`, `Appointment_Time`, `Status`) VALUES
+(1, 1, '2026-06-20', '09:00:00', 'Scheduled'),
+(2, 2, '2026-06-20', '09:30:00', 'Scheduled'),
+(3, 3, '2026-06-20', '10:00:00', 'Completed'),
+(4, 4, '2026-06-21', '10:30:00', 'Completed'),
+(5, 5, '2026-06-21', '11:00:00', 'Cancelled'),
+(6, 6, '2026-06-22', '11:30:00', 'Scheduled'),
+(7, 7, '2026-06-22', '13:00:00', 'Completed'),
+(8, 8, '2026-06-22', '13:30:00', 'Scheduled'),
+(9, 9, '2026-06-23', '14:00:00', 'No-show'),
+(10, 10, '2026-06-23', '14:30:00', 'Completed'),
+(11, 11, '2026-06-24', '09:00:00', 'Scheduled'),
+(12, 12, '2026-06-24', '09:30:00', 'Completed'),
+(13, 13, '2026-06-24', '10:00:00', 'Scheduled'),
+(14, 14, '2026-06-25', '10:30:00', 'Cancelled'),
+(15, 15, '2026-06-25', '11:00:00', 'Completed'),
+(16, 16, '2026-06-26', '11:30:00', 'Scheduled'),
+(17, 17, '2026-06-26', '13:00:00', 'Completed'),
+(18, 18, '2026-06-27', '13:30:00', 'Scheduled'),
+(19, 19, '2026-06-27', '14:00:00', 'Completed'),
+(20, 20, '2026-06-28', '14:30:00', 'Scheduled');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `diagnosis`
+--
+
+CREATE TABLE `diagnosis` (
+  `Diagnosis_ID` int(11) NOT NULL,
+  `VisitID` int(11) NOT NULL,
+  `DiagnosisName` varchar(50) NOT NULL,
+  `Remarks` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `diagnosis`
+--
+
+INSERT INTO `diagnosis` (`Diagnosis_ID`, `VisitID`, `DiagnosisName`, `Remarks`) VALUES
+(1, 1, 'Healthy - No Diagnosis', 'No treatment required at this time.'),
+(2, 2, 'Upper Respiratory Infection', 'Mild case, expected to resolve within a week.'),
+(3, 3, 'Normal Pregnancy', 'No complications observed during prenatal visit.'),
+(4, 4, 'Suspected Angina', 'Further cardiac evaluation recommended.'),
+(5, 5, 'Healthy Postpartum Recovery', 'No signs of infection or complications.'),
+(6, 6, 'Gastritis', 'Mild inflammation of the stomach lining.'),
+(7, 7, 'Minor Laceration', 'Superficial wound, low infection risk.'),
+(8, 8, 'Suspected Knee Fracture', 'Awaiting X-ray confirmation.'),
+(9, 9, 'Pending Lab Results', 'Diagnosis to be confirmed after blood test.'),
+(10, 10, 'Allergic Dermatitis', 'Likely triggered by contact allergen.'),
+(11, 11, 'Routine Immunization', 'No illness present, preventive care only.'),
+(12, 12, 'Lower Back Strain', 'Muscular strain, no nerve involvement detected.'),
+(13, 13, 'Hypertension', 'Blood pressure elevated, medication adjusted.'),
+(14, 14, 'Healthy - No Diagnosis', 'All vitals within normal range.'),
+(15, 15, 'Post-Surgical Recovery', 'Healing on schedule, no infection signs.'),
+(16, 16, 'Tension Headache', 'Likely stress-related, monitoring advised.'),
+(17, 17, 'Normal Pregnancy', 'Fetal development on track.'),
+(18, 18, 'Otitis Media', 'Middle ear infection, antibiotics prescribed.'),
+(19, 19, 'Pending Lab Results', 'Cholesterol panel results awaited.'),
+(20, 20, 'Suspected Arrhythmia', 'Referred for ECG and cardiology review.');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `healthworker`
+--
+
+CREATE TABLE `healthworker` (
+  `Worker_ID` int(11) NOT NULL,
+  `FULLNAME` varchar(50) NOT NULL,
+  `Role` varchar(50) NOT NULL,
+  `PhoneNumber` varchar(20) DEFAULT NULL,
+  `Department` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `healthworker`
+--
+
+INSERT INTO `healthworker` (`Worker_ID`, `FULLNAME`, `Role`, `PhoneNumber`, `Department`) VALUES
+(1, 'Dr. Sarah Williams', 'Physician', '232-77-300001', 'General Medicine'),
+(2, 'Dr. James Cole', 'Physician', '232-77-300002', 'Pediatrics'),
+(3, 'Nurse Grace Bangura', 'Nurse', '232-77-300003', 'General Medicine'),
+(4, 'Dr. Patrick Conteh', 'Physician', '232-77-300004', 'Cardiology'),
+(5, 'Nurse Ellen Koroma', 'Nurse', '232-77-300005', 'Maternity'),
+(6, 'Dr. Aisha Sesay', 'Physician', '232-77-300006', 'Obstetrics'),
+(7, 'Nurse Tom Kargbo', 'Nurse', '232-77-300007', 'Emergency'),
+(8, 'Dr. Michael Turay', 'Physician', '232-77-300008', 'Surgery'),
+(9, 'Lab Tech Ruth Jalloh', 'Lab Technician', '232-77-300009', 'Laboratory'),
+(10, 'Dr. Esther Mansaray', 'Physician', '232-77-300010', 'Dermatology'),
+(11, 'Nurse Paul Sankoh', 'Nurse', '232-77-300011', 'Pediatrics'),
+(12, 'Dr. Henry Bah', 'Physician', '232-77-300012', 'Orthopedics'),
+(13, 'Pharmacist Linda Kamara', 'Pharmacist', '232-77-300013', 'Pharmacy'),
+(14, 'Dr. Victoria Sesay', 'Physician', '232-77-300014', 'General Medicine'),
+(15, 'Nurse David Koroma', 'Nurse', '232-77-300015', 'Surgery'),
+(16, 'Dr. Daniel Conteh', 'Physician', '232-77-300016', 'Neurology'),
+(17, 'Nurse Mary Bangura', 'Nurse', '232-77-300017', 'Maternity'),
+(18, 'Dr. Joseph Turay', 'Physician', '232-77-300018', 'ENT'),
+(19, 'Lab Tech Susan Kargbo', 'Lab Technician', '232-77-300019', 'Laboratory'),
+(20, 'Dr. Rebecca Jalloh', 'Physician', '232-77-300020', 'Cardiology'),
+(21, 'Dr. Sarah Williams', 'Physician', '232-77-300001', 'General Medicine'),
+(22, 'Dr. James Cole', 'Physician', '232-77-300002', 'Pediatrics'),
+(23, 'Nurse Grace Bangura', 'Nurse', '232-77-300003', 'General Medicine'),
+(24, 'Dr. Patrick Conteh', 'Physician', '232-77-300004', 'Cardiology'),
+(25, 'Nurse Ellen Koroma', 'Nurse', '232-77-300005', 'Maternity'),
+(26, 'Dr. Aisha Sesay', 'Physician', '232-77-300006', 'Obstetrics'),
+(27, 'Nurse Tom Kargbo', 'Nurse', '232-77-300007', 'Emergency'),
+(28, 'Dr. Michael Turay', 'Physician', '232-77-300008', 'Surgery'),
+(29, 'Lab Tech Ruth Jalloh', 'Lab Technician', '232-77-300009', 'Laboratory'),
+(30, 'Dr. Esther Mansaray', 'Physician', '232-77-300010', 'Dermatology'),
+(31, 'Nurse Paul Sankoh', 'Nurse', '232-77-300011', 'Pediatrics'),
+(32, 'Dr. Henry Bah', 'Physician', '232-77-300012', 'Orthopedics'),
+(33, 'Pharmacist Linda Kamara', 'Pharmacist', '232-77-300013', 'Pharmacy'),
+(34, 'Dr. Victoria Sesay', 'Physician', '232-77-300014', 'General Medicine'),
+(35, 'Nurse David Koroma', 'Nurse', '232-77-300015', 'Surgery'),
+(36, 'Dr. Daniel Conteh', 'Physician', '232-77-300016', 'Neurology'),
+(37, 'Nurse Mary Bangura', 'Nurse', '232-77-300017', 'Maternity'),
+(38, 'Dr. Joseph Turay', 'Physician', '232-77-300018', 'ENT'),
+(39, 'Lab Tech Susan Kargbo', 'Lab Technician', '232-77-300019', 'Laboratory'),
+(40, 'Dr. Rebecca Jalloh', 'Physician', '232-77-300020', 'Cardiology');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `patient`
+--
+
+CREATE TABLE `patient` (
+  `Patient_ID` int(11) NOT NULL,
+  `FullName` varchar(100) DEFAULT NULL,
+  `DateOfBirth` date NOT NULL,
+  `Gender` varchar(10) DEFAULT NULL,
+  `PhoneNumber` varchar(20) DEFAULT NULL,
+  `Address` varchar(25) DEFAULT NULL,
+  `EmergencyContact` varchar(25) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `patient`
+--
+
+INSERT INTO `patient` (`Patient_ID`, `FullName`, `DateOfBirth`, `Gender`, `PhoneNumber`, `Address`, `EmergencyContact`) VALUES
+(1, 'Aminata Koroma', '1990-03-12', 'Female', '232-76-100001', 'Freetown', '232-76-200001'),
+(2, 'Mohamed Sesay', '1985-07-22', 'Male', '232-76-100002', 'Bo', '232-76-200002'),
+(3, 'Fatmata Kamara', '1995-11-05', 'Female', '232-76-100003', 'Kenema', '232-76-200003'),
+(4, 'Ibrahim Bangura', '1978-01-30', 'Male', '232-76-100004', 'Makeni', '232-76-200004'),
+(5, 'Mariama Conteh', '2000-05-18', 'Female', '232-76-100005', 'Freetown', '232-76-200005'),
+(6, 'Abdul Kargbo', '1992-09-09', 'Male', '232-76-100006', 'Lunsar', '232-76-200006'),
+(7, 'Isatu Turay', '1988-12-25', 'Female', '232-76-100007', 'Bo', '232-76-200007'),
+(8, 'Sahr Mansaray', '1975-04-14', 'Male', '232-76-100008', 'Kenema', '232-76-200008'),
+(9, 'Adama Jalloh', '1999-06-30', 'Female', '232-76-100009', 'Koidu', '232-76-200009'),
+(10, 'Foday Sankoh', '1983-02-17', 'Male', '232-76-100010', 'Makeni', '232-76-200010'),
+(11, 'Hawa Bah', '1991-08-08', 'Female', '232-76-100011', 'Freetown', '232-76-200011'),
+(12, 'Alusine Koroma', '1980-10-21', 'Male', '232-76-100012', 'Kabala', '232-76-200012'),
+(13, 'Kadiatu Sesay', '1997-03-03', 'Female', '232-76-100013', 'Bo', '232-76-200013'),
+(14, 'Yusuf Conteh', '1986-07-19', 'Male', '232-76-100014', 'Kenema', '232-76-200014'),
+(15, 'Memunatu Bangura', '1993-11-27', 'Female', '232-76-100015', 'Freetown', '232-76-200015'),
+(16, 'Sorie Kamara', '1982-05-09', 'Male', '232-76-100016', 'Pujehun', '232-76-200016'),
+(17, 'Zainab Turay', '1998-09-15', 'Female', '232-76-100017', 'Makeni', '232-76-200017'),
+(18, 'Lamin Jalloh', '1979-12-01', 'Male', '232-76-100018', 'Bo', '232-76-200018'),
+(19, 'Sia Mansaray', '1994-04-04', 'Female', '232-76-100019', 'Kenema', '232-76-200019'),
+(20, 'Brima Sankoh', '1989-08-23', 'Male', '232-76-100020', 'Freetown', '232-76-200020');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `treatment`
+--
+
+CREATE TABLE `treatment` (
+  `TreatmentID` int(11) NOT NULL,
+  `Diagnosis_ID` int(11) DEFAULT NULL,
+  `TreatmentPlan` text DEFAULT NULL,
+  `Prescription` varchar(100) DEFAULT NULL,
+  `Follow_UpDate` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `treatment`
+--
+
+INSERT INTO `treatment` (`TreatmentID`, `Diagnosis_ID`, `TreatmentPlan`, `Prescription`, `Follow_UpDate`) VALUES
+(1, 1, 'No treatment needed, routine monitoring advised.', 'None', NULL),
+(2, 2, 'Rest, fluids, and symptomatic relief.', 'Paracetamol 500mg', '2026-06-17'),
+(3, 3, 'Continue routine prenatal care.', 'Prenatal vitamins', '2026-07-10'),
+(4, 4, 'ECG and stress test scheduled.', 'Aspirin 75mg', '2026-06-18'),
+(5, 5, 'Routine postpartum monitoring.', 'Iron supplements', '2026-07-12'),
+(6, 6, 'Dietary modification and antacids.', 'Omeprazole 20mg', '2026-06-26'),
+(7, 7, 'Wound care and dressing change.', 'Antiseptic cream', '2026-06-20'),
+(8, 8, 'Immobilization pending X-ray results.', 'Ibuprofen 400mg', '2026-06-20'),
+(9, 9, 'Await lab results before treatment plan.', 'None yet', '2026-06-21'),
+(10, 10, 'Avoid allergen, apply topical treatment.', 'Cetirizine 10mg', '2026-06-21'),
+(11, 11, 'Next immunization dose scheduled.', 'Vaccine - Dose 2', '2026-09-15'),
+(12, 12, 'Physiotherapy sessions recommended.', 'Diclofenac gel', '2026-06-29'),
+(13, 13, 'Continue adjusted antihypertensive dose.', 'Amlodipine 5mg', '2026-07-16'),
+(14, 14, 'No treatment required.', 'None', NULL),
+(15, 15, 'Continue wound care, monitor incision.', 'Paracetamol 500mg', '2026-06-30'),
+(16, 16, 'Stress management and hydration advice.', 'Ibuprofen 200mg', '2026-06-24'),
+(17, 17, 'Continue routine prenatal monitoring.', 'Prenatal vitamins', '2026-07-17'),
+(18, 18, 'Course of antibiotics for ear infection.', 'Amoxicillin 500mg', '2026-06-24'),
+(19, 19, 'Await cholesterol results for treatment plan.', 'None yet', '2026-06-24'),
+(20, 20, 'Cardiology referral for further testing.', 'None yet', '2026-06-27');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `visit`
+--
+
+CREATE TABLE `visit` (
+  `VisitID` int(11) NOT NULL,
+  `Patient_ID` int(11) DEFAULT NULL,
+  `Worker_ID` int(11) DEFAULT NULL,
+  `VisitDate` date NOT NULL,
+  `ReasonForVisit` varchar(150) DEFAULT NULL,
+  `Notes` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `visit`
+--
+
+INSERT INTO `visit` (`VisitID`, `Patient_ID`, `Worker_ID`, `VisitDate`, `ReasonForVisit`, `Notes`) VALUES
+(1, 1, 1, '2026-06-10', 'Routine checkup', 'Patient in good health, no concerns raised.'),
+(2, 2, 2, '2026-06-10', 'Fever and cough', 'Mild upper respiratory infection suspected.'),
+(3, 3, 3, '2026-06-11', 'Prenatal visit', 'Pregnancy progressing normally, 24 weeks.'),
+(4, 4, 4, '2026-06-11', 'Chest pain', 'ECG ordered to rule out cardiac issues.'),
+(5, 5, 5, '2026-06-12', 'Postnatal checkup', 'Mother and baby both healthy.'),
+(6, 6, 6, '2026-06-12', 'Abdominal pain', 'Possible gastritis, advised dietary changes.'),
+(7, 7, 7, '2026-06-13', 'Minor laceration', 'Wound cleaned and dressed, no stitches needed.'),
+(8, 8, 8, '2026-06-13', 'Knee injury', 'X-ray ordered to check for fracture.'),
+(9, 9, 9, '2026-06-14', 'Blood test follow-up', 'Sample collected for lab analysis.'),
+(10, 10, 10, '2026-06-14', 'Skin rash', 'Suspected allergic reaction, antihistamines given.'),
+(11, 11, 11, '2026-06-15', 'Child immunization', 'Routine vaccination administered.'),
+(12, 12, 12, '2026-06-15', 'Back pain', 'Recommended physiotherapy referral.'),
+(13, 13, 13, '2026-06-16', 'Medication review', 'Adjusted dosage for hypertension medication.'),
+(14, 14, 14, '2026-06-16', 'General checkup', 'No abnormalities found.'),
+(15, 15, 15, '2026-06-16', 'Post-surgery follow-up', 'Incision healing well, sutures removed.'),
+(16, 16, 16, '2026-06-17', 'Headaches', 'Referred for neurological assessment.'),
+(17, 17, 17, '2026-06-17', 'Prenatal visit', 'Normal fetal heartbeat detected.'),
+(18, 18, 18, '2026-06-17', 'Ear pain', 'Mild ear infection diagnosed.'),
+(19, 19, 19, '2026-06-17', 'Lab test', 'Blood sample taken for cholesterol panel.'),
+(20, 20, 20, '2026-06-17', 'Heart palpitations', 'Referred to cardiology for further tests.');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `apointment`
+--
+ALTER TABLE `apointment`
+  ADD PRIMARY KEY (`Appointment`),
+  ADD KEY `Patient_ID` (`Patient_ID`);
+
+--
+-- Indexes for table `diagnosis`
+--
+ALTER TABLE `diagnosis`
+  ADD PRIMARY KEY (`Diagnosis_ID`);
+
+--
+-- Indexes for table `healthworker`
+--
+ALTER TABLE `healthworker`
+  ADD PRIMARY KEY (`Worker_ID`);
+
+--
+-- Indexes for table `patient`
+--
+ALTER TABLE `patient`
+  ADD PRIMARY KEY (`Patient_ID`);
+
+--
+-- Indexes for table `treatment`
+--
+ALTER TABLE `treatment`
+  ADD PRIMARY KEY (`TreatmentID`),
+  ADD KEY `Diagnosis_ID` (`Diagnosis_ID`);
+
+--
+-- Indexes for table `visit`
+--
+ALTER TABLE `visit`
+  ADD PRIMARY KEY (`VisitID`),
+  ADD KEY `Patient_ID` (`Patient_ID`),
+  ADD KEY `Worker_ID` (`Worker_ID`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `apointment`
+--
+ALTER TABLE `apointment`
+  MODIFY `Appointment` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `diagnosis`
+--
+ALTER TABLE `diagnosis`
+  MODIFY `Diagnosis_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `healthworker`
+--
+ALTER TABLE `healthworker`
+  MODIFY `Worker_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+
+--
+-- AUTO_INCREMENT for table `patient`
+--
+ALTER TABLE `patient`
+  MODIFY `Patient_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `treatment`
+--
+ALTER TABLE `treatment`
+  MODIFY `TreatmentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `visit`
+--
+ALTER TABLE `visit`
+  MODIFY `VisitID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `apointment`
+--
+ALTER TABLE `apointment`
+  ADD CONSTRAINT `apointment_ibfk_1` FOREIGN KEY (`Patient_ID`) REFERENCES `patient` (`Patient_ID`);
+
+--
+-- Constraints for table `treatment`
+--
+ALTER TABLE `treatment`
+  ADD CONSTRAINT `treatment_ibfk_1` FOREIGN KEY (`Diagnosis_ID`) REFERENCES `diagnosis` (`Diagnosis_ID`);
+
+--
+-- Constraints for table `visit`
+--
+ALTER TABLE `visit`
+  ADD CONSTRAINT `visit_ibfk_1` FOREIGN KEY (`Patient_ID`) REFERENCES `patient` (`Patient_ID`),
+  ADD CONSTRAINT `visit_ibfk_2` FOREIGN KEY (`Worker_ID`) REFERENCES `healthworker` (`Worker_ID`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Jun 20, 2026 at 08:07 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.0.30
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `public_health_clinic_record_system`
+--
+CREATE DATABASE IF NOT EXISTS `public_health_clinic_record_system` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `public_health_clinic_record_system`;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `apointment`
+--
+
+CREATE TABLE `apointment` (
+  `Appointment` int(11) NOT NULL,
+  `Patient_ID` int(11) DEFAULT NULL,
+  `Appointment_Date` date NOT NULL,
+  `Appointment_Time` time NOT NULL,
+  `Status` varchar(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `apointment`
+--
+
+INSERT INTO `apointment` (`Appointment`, `Patient_ID`, `Appointment_Date`, `Appointment_Time`, `Status`) VALUES
+(1, 1, '2026-06-20', '09:00:00', 'Scheduled'),
+(2, 2, '2026-06-20', '09:30:00', 'Scheduled'),
+(3, 3, '2026-06-20', '10:00:00', 'Completed'),
+(4, 4, '2026-06-21', '10:30:00', 'Completed'),
+(5, 5, '2026-06-21', '11:00:00', 'Cancelled'),
+(6, 6, '2026-06-22', '11:30:00', 'Scheduled'),
+(7, 7, '2026-06-22', '13:00:00', 'Completed'),
+(8, 8, '2026-06-22', '13:30:00', 'Scheduled'),
+(9, 9, '2026-06-23', '14:00:00', 'No-show'),
+(10, 10, '2026-06-23', '14:30:00', 'Completed'),
+(11, 11, '2026-06-24', '09:00:00', 'Scheduled'),
+(12, 12, '2026-06-24', '09:30:00', 'Completed'),
+(13, 13, '2026-06-24', '10:00:00', 'Scheduled'),
+(14, 14, '2026-06-25', '10:30:00', 'Cancelled'),
+(15, 15, '2026-06-25', '11:00:00', 'Completed'),
+(16, 16, '2026-06-26', '11:30:00', 'Scheduled'),
+(17, 17, '2026-06-26', '13:00:00', 'Completed'),
+(18, 18, '2026-06-27', '13:30:00', 'Scheduled'),
+(19, 19, '2026-06-27', '14:00:00', 'Completed'),
+(20, 20, '2026-06-28', '14:30:00', 'Scheduled');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `diagnosis`
+--
+
+CREATE TABLE `diagnosis` (
+  `Diagnosis_ID` int(11) NOT NULL,
+  `VisitID` int(11) NOT NULL,
+  `DiagnosisName` varchar(50) NOT NULL,
+  `Remarks` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `diagnosis`
+--
+
+INSERT INTO `diagnosis` (`Diagnosis_ID`, `VisitID`, `DiagnosisName`, `Remarks`) VALUES
+(1, 1, 'Healthy - No Diagnosis', 'No treatment required at this time.'),
+(2, 2, 'Upper Respiratory Infection', 'Mild case, expected to resolve within a week.'),
+(3, 3, 'Normal Pregnancy', 'No complications observed during prenatal visit.'),
+(4, 4, 'Suspected Angina', 'Further cardiac evaluation recommended.'),
+(5, 5, 'Healthy Postpartum Recovery', 'No signs of infection or complications.'),
+(6, 6, 'Gastritis', 'Mild inflammation of the stomach lining.'),
+(7, 7, 'Minor Laceration', 'Superficial wound, low infection risk.'),
+(8, 8, 'Suspected Knee Fracture', 'Awaiting X-ray confirmation.'),
+(9, 9, 'Pending Lab Results', 'Diagnosis to be confirmed after blood test.'),
+(10, 10, 'Allergic Dermatitis', 'Likely triggered by contact allergen.'),
+(11, 11, 'Routine Immunization', 'No illness present, preventive care only.'),
+(12, 12, 'Lower Back Strain', 'Muscular strain, no nerve involvement detected.'),
+(13, 13, 'Hypertension', 'Blood pressure elevated, medication adjusted.'),
+(14, 14, 'Healthy - No Diagnosis', 'All vitals within normal range.'),
+(15, 15, 'Post-Surgical Recovery', 'Healing on schedule, no infection signs.'),
+(16, 16, 'Tension Headache', 'Likely stress-related, monitoring advised.'),
+(17, 17, 'Normal Pregnancy', 'Fetal development on track.'),
+(18, 18, 'Otitis Media', 'Middle ear infection, antibiotics prescribed.'),
+(19, 19, 'Pending Lab Results', 'Cholesterol panel results awaited.'),
+(20, 20, 'Suspected Arrhythmia', 'Referred for ECG and cardiology review.');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `healthworker`
+--
+
+CREATE TABLE `healthworker` (
+  `Worker_ID` int(11) NOT NULL,
+  `FULLNAME` varchar(50) NOT NULL,
+  `Role` varchar(50) NOT NULL,
+  `PhoneNumber` varchar(20) DEFAULT NULL,
+  `Department` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `healthworker`
+--
+
+INSERT INTO `healthworker` (`Worker_ID`, `FULLNAME`, `Role`, `PhoneNumber`, `Department`) VALUES
+(1, 'Dr. Sarah Williams', 'Physician', '232-77-300001', 'General Medicine'),
+(2, 'Dr. James Cole', 'Physician', '232-77-300002', 'Pediatrics'),
+(3, 'Nurse Grace Bangura', 'Nurse', '232-77-300003', 'General Medicine'),
+(4, 'Dr. Patrick Conteh', 'Physician', '232-77-300004', 'Cardiology'),
+(5, 'Nurse Ellen Koroma', 'Nurse', '232-77-300005', 'Maternity'),
+(6, 'Dr. Aisha Sesay', 'Physician', '232-77-300006', 'Obstetrics'),
+(7, 'Nurse Tom Kargbo', 'Nurse', '232-77-300007', 'Emergency'),
+(8, 'Dr. Michael Turay', 'Physician', '232-77-300008', 'Surgery'),
+(9, 'Lab Tech Ruth Jalloh', 'Lab Technician', '232-77-300009', 'Laboratory'),
+(10, 'Dr. Esther Mansaray', 'Physician', '232-77-300010', 'Dermatology'),
+(11, 'Nurse Paul Sankoh', 'Nurse', '232-77-300011', 'Pediatrics'),
+(12, 'Dr. Henry Bah', 'Physician', '232-77-300012', 'Orthopedics'),
+(13, 'Pharmacist Linda Kamara', 'Pharmacist', '232-77-300013', 'Pharmacy'),
+(14, 'Dr. Victoria Sesay', 'Physician', '232-77-300014', 'General Medicine'),
+(15, 'Nurse David Koroma', 'Nurse', '232-77-300015', 'Surgery'),
+(16, 'Dr. Daniel Conteh', 'Physician', '232-77-300016', 'Neurology'),
+(17, 'Nurse Mary Bangura', 'Nurse', '232-77-300017', 'Maternity'),
+(18, 'Dr. Joseph Turay', 'Physician', '232-77-300018', 'ENT'),
+(19, 'Lab Tech Susan Kargbo', 'Lab Technician', '232-77-300019', 'Laboratory'),
+(20, 'Dr. Rebecca Jalloh', 'Physician', '232-77-300020', 'Cardiology'),
+(21, 'Dr. Sarah Williams', 'Physician', '232-77-300001', 'General Medicine'),
+(22, 'Dr. James Cole', 'Physician', '232-77-300002', 'Pediatrics'),
+(23, 'Nurse Grace Bangura', 'Nurse', '232-77-300003', 'General Medicine'),
+(24, 'Dr. Patrick Conteh', 'Physician', '232-77-300004', 'Cardiology'),
+(25, 'Nurse Ellen Koroma', 'Nurse', '232-77-300005', 'Maternity'),
+(26, 'Dr. Aisha Sesay', 'Physician', '232-77-300006', 'Obstetrics'),
+(27, 'Nurse Tom Kargbo', 'Nurse', '232-77-300007', 'Emergency'),
+(28, 'Dr. Michael Turay', 'Physician', '232-77-300008', 'Surgery'),
+(29, 'Lab Tech Ruth Jalloh', 'Lab Technician', '232-77-300009', 'Laboratory'),
+(30, 'Dr. Esther Mansaray', 'Physician', '232-77-300010', 'Dermatology'),
+(31, 'Nurse Paul Sankoh', 'Nurse', '232-77-300011', 'Pediatrics'),
+(32, 'Dr. Henry Bah', 'Physician', '232-77-300012', 'Orthopedics'),
+(33, 'Pharmacist Linda Kamara', 'Pharmacist', '232-77-300013', 'Pharmacy'),
+(34, 'Dr. Victoria Sesay', 'Physician', '232-77-300014', 'General Medicine'),
+(35, 'Nurse David Koroma', 'Nurse', '232-77-300015', 'Surgery'),
+(36, 'Dr. Daniel Conteh', 'Physician', '232-77-300016', 'Neurology'),
+(37, 'Nurse Mary Bangura', 'Nurse', '232-77-300017', 'Maternity'),
+(38, 'Dr. Joseph Turay', 'Physician', '232-77-300018', 'ENT'),
+(39, 'Lab Tech Susan Kargbo', 'Lab Technician', '232-77-300019', 'Laboratory'),
+(40, 'Dr. Rebecca Jalloh', 'Physician', '232-77-300020', 'Cardiology');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `patient`
+--
+
+CREATE TABLE `patient` (
+  `Patient_ID` int(11) NOT NULL,
+  `FullName` varchar(100) DEFAULT NULL,
+  `DateOfBirth` date NOT NULL,
+  `Gender` varchar(10) DEFAULT NULL,
+  `PhoneNumber` varchar(20) DEFAULT NULL,
+  `Address` varchar(25) DEFAULT NULL,
+  `EmergencyContact` varchar(25) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `patient`
+--
+
+INSERT INTO `patient` (`Patient_ID`, `FullName`, `DateOfBirth`, `Gender`, `PhoneNumber`, `Address`, `EmergencyContact`) VALUES
+(1, 'Aminata Koroma', '1990-03-12', 'Female', '232-76-100001', 'Freetown', '232-76-200001'),
+(2, 'Mohamed Sesay', '1985-07-22', 'Male', '232-76-100002', 'Bo', '232-76-200002'),
+(3, 'Fatmata Kamara', '1995-11-05', 'Female', '232-76-100003', 'Kenema', '232-76-200003'),
+(4, 'Ibrahim Bangura', '1978-01-30', 'Male', '232-76-100004', 'Makeni', '232-76-200004'),
+(5, 'Mariama Conteh', '2000-05-18', 'Female', '232-76-100005', 'Freetown', '232-76-200005'),
+(6, 'Abdul Kargbo', '1992-09-09', 'Male', '232-76-100006', 'Lunsar', '232-76-200006'),
+(7, 'Isatu Turay', '1988-12-25', 'Female', '232-76-100007', 'Bo', '232-76-200007'),
+(8, 'Sahr Mansaray', '1975-04-14', 'Male', '232-76-100008', 'Kenema', '232-76-200008'),
+(9, 'Adama Jalloh', '1999-06-30', 'Female', '232-76-100009', 'Koidu', '232-76-200009'),
+(10, 'Foday Sankoh', '1983-02-17', 'Male', '232-76-100010', 'Makeni', '232-76-200010'),
+(11, 'Hawa Bah', '1991-08-08', 'Female', '232-76-100011', 'Freetown', '232-76-200011'),
+(12, 'Alusine Koroma', '1980-10-21', 'Male', '232-76-100012', 'Kabala', '232-76-200012'),
+(13, 'Kadiatu Sesay', '1997-03-03', 'Female', '232-76-100013', 'Bo', '232-76-200013'),
+(14, 'Yusuf Conteh', '1986-07-19', 'Male', '232-76-100014', 'Kenema', '232-76-200014'),
+(15, 'Memunatu Bangura', '1993-11-27', 'Female', '232-76-100015', 'Freetown', '232-76-200015'),
+(16, 'Sorie Kamara', '1982-05-09', 'Male', '232-76-100016', 'Pujehun', '232-76-200016'),
+(17, 'Zainab Turay', '1998-09-15', 'Female', '232-76-100017', 'Makeni', '232-76-200017'),
+(18, 'Lamin Jalloh', '1979-12-01', 'Male', '232-76-100018', 'Bo', '232-76-200018'),
+(19, 'Sia Mansaray', '1994-04-04', 'Female', '232-76-100019', 'Kenema', '232-76-200019'),
+(20, 'Brima Sankoh', '1989-08-23', 'Male', '232-76-100020', 'Freetown', '232-76-200020');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `treatment`
+--
+
+CREATE TABLE `treatment` (
+  `TreatmentID` int(11) NOT NULL,
+  `Diagnosis_ID` int(11) DEFAULT NULL,
+  `TreatmentPlan` text DEFAULT NULL,
+  `Prescription` varchar(100) DEFAULT NULL,
+  `Follow_UpDate` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `treatment`
+--
+
+INSERT INTO `treatment` (`TreatmentID`, `Diagnosis_ID`, `TreatmentPlan`, `Prescription`, `Follow_UpDate`) VALUES
+(1, 1, 'No treatment needed, routine monitoring advised.', 'None', NULL),
+(2, 2, 'Rest, fluids, and symptomatic relief.', 'Paracetamol 500mg', '2026-06-17'),
+(3, 3, 'Continue routine prenatal care.', 'Prenatal vitamins', '2026-07-10'),
+(4, 4, 'ECG and stress test scheduled.', 'Aspirin 75mg', '2026-06-18'),
+(5, 5, 'Routine postpartum monitoring.', 'Iron supplements', '2026-07-12'),
+(6, 6, 'Dietary modification and antacids.', 'Omeprazole 20mg', '2026-06-26'),
+(7, 7, 'Wound care and dressing change.', 'Antiseptic cream', '2026-06-20'),
+(8, 8, 'Immobilization pending X-ray results.', 'Ibuprofen 400mg', '2026-06-20'),
+(9, 9, 'Await lab results before treatment plan.', 'None yet', '2026-06-21'),
+(10, 10, 'Avoid allergen, apply topical treatment.', 'Cetirizine 10mg', '2026-06-21'),
+(11, 11, 'Next immunization dose scheduled.', 'Vaccine - Dose 2', '2026-09-15'),
+(12, 12, 'Physiotherapy sessions recommended.', 'Diclofenac gel', '2026-06-29'),
+(13, 13, 'Continue adjusted antihypertensive dose.', 'Amlodipine 5mg', '2026-07-16'),
+(14, 14, 'No treatment required.', 'None', NULL),
+(15, 15, 'Continue wound care, monitor incision.', 'Paracetamol 500mg', '2026-06-30'),
+(16, 16, 'Stress management and hydration advice.', 'Ibuprofen 200mg', '2026-06-24'),
+(17, 17, 'Continue routine prenatal monitoring.', 'Prenatal vitamins', '2026-07-17'),
+(18, 18, 'Course of antibiotics for ear infection.', 'Amoxicillin 500mg', '2026-06-24'),
+(19, 19, 'Await cholesterol results for treatment plan.', 'None yet', '2026-06-24'),
+(20, 20, 'Cardiology referral for further testing.', 'None yet', '2026-06-27');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `visit`
+--
+
+CREATE TABLE `visit` (
+  `VisitID` int(11) NOT NULL,
+  `Patient_ID` int(11) DEFAULT NULL,
+  `Worker_ID` int(11) DEFAULT NULL,
+  `VisitDate` date NOT NULL,
+  `ReasonForVisit` varchar(150) DEFAULT NULL,
+  `Notes` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `visit`
+--
+
+INSERT INTO `visit` (`VisitID`, `Patient_ID`, `Worker_ID`, `VisitDate`, `ReasonForVisit`, `Notes`) VALUES
+(1, 1, 1, '2026-06-10', 'Routine checkup', 'Patient in good health, no concerns raised.'),
+(2, 2, 2, '2026-06-10', 'Fever and cough', 'Mild upper respiratory infection suspected.'),
+(3, 3, 3, '2026-06-11', 'Prenatal visit', 'Pregnancy progressing normally, 24 weeks.'),
+(4, 4, 4, '2026-06-11', 'Chest pain', 'ECG ordered to rule out cardiac issues.'),
+(5, 5, 5, '2026-06-12', 'Postnatal checkup', 'Mother and baby both healthy.'),
+(6, 6, 6, '2026-06-12', 'Abdominal pain', 'Possible gastritis, advised dietary changes.'),
+(7, 7, 7, '2026-06-13', 'Minor laceration', 'Wound cleaned and dressed, no stitches needed.'),
+(8, 8, 8, '2026-06-13', 'Knee injury', 'X-ray ordered to check for fracture.'),
+(9, 9, 9, '2026-06-14', 'Blood test follow-up', 'Sample collected for lab analysis.'),
+(10, 10, 10, '2026-06-14', 'Skin rash', 'Suspected allergic reaction, antihistamines given.'),
+(11, 11, 11, '2026-06-15', 'Child immunization', 'Routine vaccination administered.'),
+(12, 12, 12, '2026-06-15', 'Back pain', 'Recommended physiotherapy referral.'),
+(13, 13, 13, '2026-06-16', 'Medication review', 'Adjusted dosage for hypertension medication.'),
+(14, 14, 14, '2026-06-16', 'General checkup', 'No abnormalities found.'),
+(15, 15, 15, '2026-06-16', 'Post-surgery follow-up', 'Incision healing well, sutures removed.'),
+(16, 16, 16, '2026-06-17', 'Headaches', 'Referred for neurological assessment.'),
+(17, 17, 17, '2026-06-17', 'Prenatal visit', 'Normal fetal heartbeat detected.'),
+(18, 18, 18, '2026-06-17', 'Ear pain', 'Mild ear infection diagnosed.'),
+(19, 19, 19, '2026-06-17', 'Lab test', 'Blood sample taken for cholesterol panel.'),
+(20, 20, 20, '2026-06-17', 'Heart palpitations', 'Referred to cardiology for further tests.');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `apointment`
+--
+ALTER TABLE `apointment`
+  ADD PRIMARY KEY (`Appointment`),
+  ADD KEY `Patient_ID` (`Patient_ID`);
+
+--
+-- Indexes for table `diagnosis`
+--
+ALTER TABLE `diagnosis`
+  ADD PRIMARY KEY (`Diagnosis_ID`);
+
+--
+-- Indexes for table `healthworker`
+--
+ALTER TABLE `healthworker`
+  ADD PRIMARY KEY (`Worker_ID`);
+
+--
+-- Indexes for table `patient`
+--
+ALTER TABLE `patient`
+  ADD PRIMARY KEY (`Patient_ID`);
+
+--
+-- Indexes for table `treatment`
+--
+ALTER TABLE `treatment`
+  ADD PRIMARY KEY (`TreatmentID`),
+  ADD KEY `Diagnosis_ID` (`Diagnosis_ID`);
+
+--
+-- Indexes for table `visit`
+--
+ALTER TABLE `visit`
+  ADD PRIMARY KEY (`VisitID`),
+  ADD KEY `Patient_ID` (`Patient_ID`),
+  ADD KEY `Worker_ID` (`Worker_ID`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `apointment`
+--
+ALTER TABLE `apointment`
+  MODIFY `Appointment` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `diagnosis`
+--
+ALTER TABLE `diagnosis`
+  MODIFY `Diagnosis_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `healthworker`
+--
+ALTER TABLE `healthworker`
+  MODIFY `Worker_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+
+--
+-- AUTO_INCREMENT for table `patient`
+--
+ALTER TABLE `patient`
+  MODIFY `Patient_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `treatment`
+--
+ALTER TABLE `treatment`
+  MODIFY `TreatmentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `visit`
+--
+ALTER TABLE `visit`
+  MODIFY `VisitID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `apointment`
+--
+ALTER TABLE `apointment`
+  ADD CONSTRAINT `apointment_ibfk_1` FOREIGN KEY (`Patient_ID`) REFERENCES `patient` (`Patient_ID`);
+
+--
+-- Constraints for table `treatment`
+--
+ALTER TABLE `treatment`
+  ADD CONSTRAINT `treatment_ibfk_1` FOREIGN KEY (`Diagnosis_ID`) REFERENCES `diagnosis` (`Diagnosis_ID`);
+
+--
+-- Constraints for table `visit`
+--
+ALTER TABLE `visit`
+  ADD CONSTRAINT `visit_ibfk_1` FOREIGN KEY (`Patient_ID`) REFERENCES `patient` (`Patient_ID`),
+  ADD CONSTRAINT `visit_ibfk_2` FOREIGN KEY (`Worker_ID`) REFERENCES `healthworker` (`Worker_ID`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+a
